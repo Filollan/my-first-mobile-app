@@ -1,9 +1,10 @@
-import { View, Text, Pressable, StyleSheet } from 'react-native'
+import { Text, Pressable, StyleSheet } from 'react-native'
 import React from 'react'
 
 interface Props {
     label: string;
     position?: "left" | "right";
+    color?: string;
     // Actions
     onPress?: () => void;
     onLongPress?: () => void;
@@ -13,6 +14,7 @@ interface Props {
 export default function FAB({
     label,
     position = "right",
+    color = "#007AFF",
     onPress,
     onLongPress,
 }: Props) {
@@ -22,6 +24,7 @@ export default function FAB({
             // 4
             style={(pressed) => [
                 styles.floattingButton,
+                { backgroundColor: color },
                 position === "right" ? styles.positionRight : styles.positionLeft,
                 pressed ? { opacity: 0.7 } : { opacity: 1 },
             ]}
@@ -39,7 +42,6 @@ const styles = StyleSheet.create({
     floattingButton: {
         position: "absolute",
         bottom: 20,
-        backgroundColor: "#007AFF",
         borderRadius: 15,
         padding: 10,
         shadowColor: "#000",
